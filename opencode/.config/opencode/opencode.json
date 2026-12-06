@@ -1,39 +1,27 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "opencode/gpt-5.2-codex",
-  "small_model": "opencode/claude-haiku-4.5",
-  "autoupdate": true,
-  "permission": {
-    "read": {
-      ".env": "deny",
-      ".env.*": "deny"
-    },
-    "edit": {
-      ".env": "deny",
-      ".env.*": "deny"
-    },
-    "external_directory": "ask",
-    "webfetch": "ask",
-    "bash": {
-      "*": "ask",
-
-      "sudo *": "deny",
-
-      "git status*": "allow",
-      "git log*": "allow",
-      "git diff*": "allow",
-      "git branch*": "allow",
-      "git push*": "deny",
-
-      "rm -rf /": "deny",
-      "rm -rf /*": "deny",
-      "rm -rf ~": "deny",
-      "rm -rf ~/*": "deny",
-
-      "isort*": "allow",
-      "black*": "allow",
-      "pytest*": "allow",
-      "pyright*": "allow"
-    }
-  }
+  "update": "auto",
+  "permissions": [
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ],
+  "policies": [
+    { "action": "tool.use", "resource": "read:*.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.env.*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.env.example", "effect": "allow" },
+    { "action": "tool.use", "resource": "edit:*.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.env.*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.env.example", "effect": "allow" },
+    { "action": "tool.use", "resource": "read:*/.ssh/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.ssh/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.aws/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.aws/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:sudo *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git reset --hard *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:rm -rf /", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:rm -rf /*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:rm -rf ~", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:rm -rf ~/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:rm -rf .", "effect": "deny" }
+  ]
 }
