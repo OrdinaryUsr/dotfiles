@@ -10,8 +10,6 @@
 - Report exact verification commands run and their outcomes; never claim checks passed without running them.
 
 ## Git
-- Never create commits unless explicitly asked.
-- Never add `Co-Authored-By` trailers or AI attribution lines to commit messages or PR descriptions.
 - Match the commit message style of the repository's recent git history.
 - Never run `git push` or destructive history commands.
 
