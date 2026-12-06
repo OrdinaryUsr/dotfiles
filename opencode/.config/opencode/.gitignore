@@ -1,5 +1,6 @@
 # OpenCode internal
 .opencode/
+service.json
 
 # Node
 node_modules/

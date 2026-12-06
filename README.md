@@ -28,7 +28,6 @@ stow nvim tmux kitty ghostty zsh opencode claude
 - **zsh**: в `~/.zprofile` должна быть строка `export ZDOTDIR="$HOME/.config/zsh"`.
   Секреты и машинно-зависимые переменные кладутся в `~/.config/zsh/.zshrc.local` (не отслеживается).
 - **tmux**: плагины ставятся через `~/.config/tmux/install.sh`.
-- **opencode**: `bun install` в `~/.config/opencode`.
 - **ghostty**: описание терминала `xterm-ghostty` нужно положить в `~/.terminfo`, иначе программы
   на системном ncurses (например, `pinentry-curses` для gpg/pass) падают с «Screen or window too small»:
 
