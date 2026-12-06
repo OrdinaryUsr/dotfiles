@@ -7,12 +7,26 @@
     "speed": 8
   },
   "diffs": {
+    "source": "turn",
     "wrap": "word"
   },
   "session": {
     "sidebar": "hide",
     "scrollbar": false,
-    "thinking": "show"
+    "thinking": "show",
+    "tps": true
+  },
+  "tabs": {
+    "mode": "auto",
+    "scope": "cwd",
+    "indicators": "numbers"
+  },
+  "prompt": {
+    "paste": "compact"
+  },
+  "attention": {
+    "notifications": true,
+    "sound": false
   },
   "animations": false
 }
