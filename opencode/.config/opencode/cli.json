@@ -14,6 +14,8 @@
     "sidebar": "hide",
     "scrollbar": false,
     "thinking": "show",
+    "grouping": "none",
+    "verbosity": "high",
     "tps": true
   },
   "tabs": {
@@ -28,5 +30,9 @@
     "notifications": true,
     "sound": false
   },
-  "animations": false
+  "animations": true,
+  "cursor": {
+    "style": "block",
+    "blinking": false
+  }
 }
