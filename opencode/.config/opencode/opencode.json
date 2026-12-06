@@ -1,6 +1,22 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "update": "auto",
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 24000
+    },
+    "buffer": "15%"
+  },
+  "watcher": {
+    "ignore": [
+      "dist/**",
+      "coverage/**",
+      ".venv/**",
+      "node_modules/**",
+      "__pycache__/**"
+    ]
+  },
   "permissions": [
     { "action": "external_directory", "resource": "*", "effect": "ask" }
   ],
@@ -11,10 +27,45 @@
     { "action": "tool.use", "resource": "edit:*.env", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.env.*", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*.env.example", "effect": "allow" },
+
+    { "action": "tool.use", "resource": "read:*/secrets/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/secrets/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.pem", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.pem", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.key", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.key", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/id_rsa", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/id_rsa", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/id_ed25519", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/id_ed25519", "effect": "deny" },
+
     { "action": "tool.use", "resource": "read:*/.ssh/*", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*/.ssh/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.gnupg/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.gnupg/*", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*/.aws/*", "effect": "deny" },
     { "action": "tool.use", "resource": "edit:*/.aws/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.azure/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.azure/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.kube/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.kube/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.docker/config.json", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.docker/config.json", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.npmrc", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.npmrc", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.npm/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.npm/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.pypirc", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.pypirc", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.gem/credentials", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.gem/credentials", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.git-credentials", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.git-credentials", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.config/gh/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.config/gh/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.netrc", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*/.netrc", "effect": "deny" },
+
     { "action": "tool.use", "resource": "shell:sudo *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git reset --hard *", "effect": "deny" },
