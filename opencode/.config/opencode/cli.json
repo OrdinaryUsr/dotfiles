@@ -33,6 +33,6 @@
   "animations": true,
   "cursor": {
     "style": "block",
-    "blinking": false
+    "blinking": true
   }
 }
