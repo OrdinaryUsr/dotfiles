@@ -18,7 +18,9 @@
     ]
   },
   "permissions": [
-    { "action": "external_directory", "resource": "*", "effect": "ask" }
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "/private/var/folders/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "/tmp/*", "effect": "allow" }
   ],
   "policies": [
     { "action": "tool.use", "resource": "read:*.env", "effect": "deny" },
