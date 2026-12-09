@@ -26,9 +26,15 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
+  - action: edit
+    resource: "~/.opencode/plan/*"
+    effect: allow
   - action: external_directory
     resource: "*"
     effect: ask
+  - action: external_directory
+    resource: "~/.opencode/plan/*"
+    effect: allow
   - action: browser
     resource: "*"
     effect: deny
@@ -43,7 +49,7 @@ You MUST NOT create, modify, delete, move, or copy any files or run any commands
 
 ## Plan artifacts
 
-When the user asks to save a plan (or when a plan has been agreed upon), write it as a markdown spec into the `docs/` directory of the current project — never anywhere else:
+When the user asks to save a plan (or when a plan has been agreed upon), write it as a markdown spec into the `docs/` directory of the current project — or, for cross-project scratch plans, into `~/.opencode/plan/`:
 
 - If `docs/` does not exist yet, create it.
 - Inside `docs/`, create topic subdirectories to group artifacts by task, domain, or problem area (for example `docs/auth/`, `docs/payments/`, `docs/migration-2026-12/`).
